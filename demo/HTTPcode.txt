@@ -1,0 +1,30 @@
+CD
+cd C:\Users\k_the\main\01_datawarehousing\Datawarehousing_project\demo
+
+Check that CouchDB is running
+curl -u admin:0205 http://127.0.0.1:5984/
+
+Create (PUT)
+curl -u admin:0205 -X PUT http://127.0.0.1:5984/shoptrack_500/demo_order_99 -H "Content-Type: application/json" -d @processing.json
+
+Read (GET)
+curl -u admin:0205 http://127.0.0.1:5984/shoptrack_500/demo_order_99
+
+Update (PUT with the current revision in the URL)
+curl -u admin:0205 -X PUT "http://127.0.0.1:5984/shoptrack_500/demo_order_99?rev=1-PASTE_REV" -H "Content-Type: application/json" -d @shipped.json
+
+The 409 conflict:
+-> Person 1 saves with Rev 2
+curl -u admin:0205 -X PUT "http://127.0.0.1:5984/shoptrack_500/demo_order_99?rev=2-PASTE_REV" -H "Content-Type: application/json" -d @delivered.json
+
+-> Person 2 ALSO saves with Rev 2
+curl -u admin:0205 -X PUT "http://127.0.0.1:5984/shoptrack_500/demo_order_99?rev=2-PASTE_REV" -H "Content-Type: application/json" -d @cancelled.json
+
+Delete (DELETE with the current revision, now 3-)
+curl -u admin:0205 -X DELETE "http://127.0.0.1:5984/shoptrack_500/demo_order_99?rev=3-PASTE_REV"
+
+Confirm it's gone
+curl -u admin:0205 http://127.0.0.1:5984/shoptrack_500/demo_order_99
+
+Count documents
+curl -u admin:0205 http://127.0.0.1:5984/shoptrack_500

@@ -1,0 +1,11 @@
+{
+  "userId": "syn_usr_003",
+  "status": "processing",
+  "items": [
+    { "sku": "MOUSE-WIRELESS", "name": "Wireless Mouse", "unitPrice": 49.99, "quantity": 1 }
+  ],
+  "total": 59.98,
+  "shippingAddress": { "city": "Austin", "state": "TX", "country": "US" },
+  "createdAt": "2026-11-30T10:00:00Z",
+  "dataOrigin": "synthetic_demo"
+}
